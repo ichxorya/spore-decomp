@@ -757,7 +757,7 @@ cTotemPoleView* __stdcall CreateTotemPoleView(cSimulatorObject* pOwner)
 }
 
 // @ 0x00e8eb90
-bool __stdcall GetOrnamentModelKey(const cSimulatorObject* pObject, cModelKey* pOutKey)
+bool __stdcall FUN_00e8eb90(const cSimulatorObject* pObject, cModelKey* pOutKey)
 {
     bool result = true;
     switch (pObject->mState) {
@@ -1234,7 +1234,7 @@ bool GetOrnamentModelKey(cSpatialObject_s00e8_f0b0* obj, ModelKey* out)
     {
         out->mName = 0xc5c2d389;
         out->mKind = 0xf37c24e6;
-        void* h = VC0(void*, obj, 0x30);
+        void* h = (void*)VC0(void*, obj, 0x30);
         void* r = (void*)FUN_00ac8730(h);
         if (r == 0)
             return true;

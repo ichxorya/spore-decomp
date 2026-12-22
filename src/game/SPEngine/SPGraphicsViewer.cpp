@@ -84,6 +84,7 @@ struct CameraOps : public Camera {
 
 // SP::cViewer methods with no dev-build name at these addresses (or a name another address claims) stay here
 struct cViewerOps : public cViewer {
+    void GetViewportInto(uint32_t* out); // 0x007c4010
     float GetFovH();             // 0x007c4050
     void BuildProjectionMatrix(cSPMatrix4& projection) const; // 0x007c42a0
     void SetViewOffsetArgs(float a, float b); // 0x007c4ad0
@@ -1160,8 +1161,9 @@ __declspec(noinline) bool SP::cViewer::Copy(SP::cViewer const * src, bool copyZB
     if (!keepRaster && sc->m_raster[1] != 0)
         ((VBi*)mCamera)->ReleaseSlot(1, (uint32_t)sc->m_raster[1]);
 
-    EA::RectT<int> r = src->GetViewport();
-    ((CameraOps*)mCamera)->SetSize(r.mLeft, r.mTop, r.mRight - r.mLeft, r.mBottom - r.mTop);
+    int r[4];
+    ((cViewerOps*)src)->GetViewportInto((uint32_t*)r);
+    ((CameraOps*)mCamera)->SetSize(r[0], r[1], r[2] - r[0], r[3] - r[1]);
 
     float vx = sc->m_viewWindow.x;
     float vy = sc->m_viewWindow.y;
